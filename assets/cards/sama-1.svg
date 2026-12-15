@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" width="400" height="460" role="img" aria-label="Sama case 01. Problem: The till stops when the internet drops. What I built: Offline-first POS: sales queue in IndexedDB, a service worker, auto-sync when back online. Result: The shop never stops selling.">
+<title>Sama case 01: Offline-first POS</title>
+<style>.s{font-family:'Segoe UI', Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif}.m{font-family:'Cascadia Code', 'JetBrains Mono', 'SF Mono', Consolas, monospace}
+.lb{font-size:16px;font-weight:700;letter-spacing:1.8px}
+.pr{font-size:24px;font-weight:700;fill:#E2E8F0}
+.bd{font-size:21px;fill:#E2E8F0}
+.rs{font-size:22px;font-weight:700;fill:#34D399}
+.sw{opacity:0;animation:sw 7s linear 0s infinite}
+@keyframes sw{0%{stroke-dashoffset:0;opacity:0}8%{opacity:.85}85%{opacity:.85}100%{stroke-dashoffset:-1000;opacity:0}}
+.gl{animation:gl 4.5s ease-in-out infinite}.g2{animation-delay:1.5s}.g3{animation-delay:3s}
+@keyframes gl{0%,100%{fill-opacity:.14}50%{fill-opacity:.32}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}</style>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F172A"/><stop offset="1" stop-color="#0A0F1E"/></linearGradient></defs>
+<rect x="1" y="1" width="398" height="458" rx="20" fill="url(#bg)" stroke="#1F2A44" stroke-width="2"/>
+<path class="sw" d="M21 1H379A20 20 0 0 1 399 21V439A20 20 0 0 1 379 459H21A20 20 0 0 1 1 439V21A20 20 0 0 1 21 1Z" pathLength="1000" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-dasharray="110 890"/>
+<rect x="24" y="20" width="58" height="36" rx="18" fill="#22D3EE" fill-opacity=".1" stroke="#22D3EE" stroke-opacity=".55"/>
+<text class="m" x="53" y="43.5" text-anchor="middle" font-size="16" font-weight="700" fill="#22D3EE">01</text>
+<text class="m" x="96" y="43.5" font-size="15" font-weight="700" letter-spacing="2.5" fill="#94A3B8">SAMA</text>
+<g transform="translate(336 18)"><rect x="0" y="0" width="40" height="40" rx="11" fill="#131C33" stroke="#1F2A44"/><g fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18.5a15 15 0 0 1 22 0M13.5 23a9 9 0 0 1 13 0"/><circle cx="20" cy="28" r="1.8" fill="#38BDF8" stroke="none"/><path d="M10 10l20 20" stroke="#FB923C"/></g></g>
+<rect class="gl g1" x="24" y="70" width="138" height="28" rx="12" fill="#FB923C" fill-opacity=".14" stroke="#FB923C" stroke-opacity=".45"/><text class="s lb" x="36" y="89.5" fill="#FB923C">PROBLEM</text>
+<text class="s pr"><tspan x="24" y="127">The till stops when</tspan><tspan x="24" y="156">the internet drops.</tspan></text>
+<rect class="gl g2" x="24" y="170" width="182" height="28" rx="12" fill="#22D3EE" fill-opacity=".14" stroke="#22D3EE" stroke-opacity=".45"/><text class="s lb" x="36" y="189.5" fill="#22D3EE">WHAT I BUILT</text>
+<text class="s bd"><tspan x="24" y="226">Offline-first POS: sales</tspan><tspan x="24" y="252">queue in IndexedDB, a</tspan><tspan x="24" y="278">service worker, auto-sync</tspan><tspan x="24" y="304">when back online.</tspan></text>
+<rect class="gl g3" x="24" y="351" width="116" height="28" rx="12" fill="#34D399" fill-opacity=".14" stroke="#34D399" stroke-opacity=".45"/><text class="s lb" x="36" y="370.5" fill="#34D399">RESULT</text>
+<text class="s rs"><tspan x="24" y="407">The shop never</tspan><tspan x="24" y="434">stops selling.</tspan></text>
+</svg>

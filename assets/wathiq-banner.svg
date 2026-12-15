@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="WATHIEQ · REAL ESTATE PLATFORM. From map search to signed contract. Buyers · Owners · Brokers · Developers · Arabic / English. Illustration: a pin drops on a map tile with a pulse ring, and a round VERIFIED stamp lands on a signed sale contract.">
+<title>Wathieq: real estate platform</title>
+<style>.s{font-family:'Segoe UI', Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif}.m{font-family:'Cascadia Code', 'JetBrains Mono', 'SF Mono', Consolas, monospace}
+.pin{animation:pin 8s ease-in infinite}
+@keyframes pin{0%,8%{opacity:0;transform:translateY(-90px)}11%{opacity:1}18%{transform:translateY(0)}21%{transform:translateY(-10px)}24%,93%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(0)}}
+.ring{transform-box:fill-box;transform-origin:center;opacity:.45;animation:ring 8s ease-out infinite}
+@keyframes ring{0%,23%{opacity:0;transform:scale(.3)}25%{opacity:.9}44%{opacity:0;transform:scale(2.3)}45%{opacity:0;transform:scale(.3)}47%{opacity:.9}66%,100%{opacity:0;transform:scale(2.3)}}
+.sig{animation:sig 8s linear infinite}
+@keyframes sig{0%,28%{stroke-dashoffset:100;opacity:1}42%,93%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.stamp{transform-box:fill-box;transform-origin:center;animation:st 8s ease-out infinite}
+@keyframes st{0%,48%{opacity:0;transform:scale(1.9)}53%{opacity:1;transform:scale(.93)}57%,93%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}</style>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A0F1E"/><stop offset="1" stop-color="#0F172A"/></linearGradient>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#1F2A44"/></pattern>
+<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#22D3EE" stop-opacity=".16"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+<clipPath id="map"><rect x="730" y="40" width="250" height="220" rx="16"/></clipPath></defs>
+<rect x="1" y="1" width="1198" height="298" rx="24" fill="url(#bg)"/>
+<rect x="1" y="1" width="1198" height="298" rx="24" fill="url(#dots)" opacity=".7"/>
+<ellipse cx="960" cy="150" rx="300" ry="190" fill="url(#glow)"/>
+<rect x="1" y="1" width="1198" height="298" rx="24" fill="none" stroke="#1F2A44" stroke-width="2"/>
+<rect x="56" y="62" width="4" height="28" rx="2" fill="#F97316"/>
+<text class="m" x="72" y="82" font-size="15" font-weight="700" letter-spacing="2.5" fill="#22D3EE">WATHIEQ · REAL ESTATE PLATFORM</text>
+<text class="s" font-size="36" font-weight="700" fill="#E2E8F0"><tspan x="56" y="140">From map search</tspan><tspan x="56" y="184">to <tspan fill="#38BDF8">signed contract</tspan></tspan></text>
+<text class="s" x="56" y="232" font-size="18" fill="#94A3B8">Buyers · Owners · Brokers · Developers · Arabic / English</text>
+<rect x="730" y="40" width="250" height="220" rx="16" fill="#131C33"/>
+<g clip-path="url(#map)">
+<rect x="840" y="150" width="90" height="70" rx="8" fill="#34D399" fill-opacity=".12"/>
+<path d="M700 230C770 205 800 120 880 100S990 60 1010 40" fill="none" stroke="#38BDF8" stroke-opacity=".22" stroke-width="16"/>
+<g fill="#0F172A"><rect x="745" y="55" width="70" height="40" rx="5"/><rect x="745" y="115" width="40" height="60" rx="5"/><rect x="745" y="195" width="70" height="50" rx="5"/><rect x="900" y="55" width="65" height="30" rx="5"/><rect x="940" y="110" width="30" height="30" rx="5"/></g>
+<g fill="none" stroke="#1F2A44" stroke-linecap="round"><path d="M720 105H990M830 30V270M720 185H990" stroke-width="10"/><path d="M795 105V270M890 30V105M720 145H830M930 185V270M955 105V185" stroke-width="4"/></g>
+</g>
+<rect x="730" y="40" width="250" height="220" rx="16" fill="none" stroke="#1F2A44" stroke-width="2"/>
+<ellipse class="ring" cx="830" cy="185" rx="16" ry="6" fill="none" stroke="#FB923C" stroke-width="2.5"/>
+<g class="pin"><path d="M830 185c-3-9-19-22-19-36a19 19 0 0 1 38 0c0 14-16 27-19 36z" fill="#F97316" stroke="#0A0F1E" stroke-width="2"/><circle cx="830" cy="149" r="7" fill="#0A0F1E"/></g>
+<g transform="rotate(4 1040 165)">
+<rect x="946" y="66" width="188" height="208" rx="10" fill="#000" opacity=".35" transform="translate(6 8)"/>
+<rect x="946" y="66" width="188" height="208" rx="10" fill="#E2E8F0"/>
+<text class="m" x="964" y="94" font-size="12" font-weight="700" letter-spacing="1.5" fill="#0F172A">SALE CONTRACT</text>
+<rect x="964" y="104" width="40" height="3" rx="1.5" fill="#F97316"/>
+<rect x="964" y="120" width="150" height="6" rx="3" fill="#94A3B8" fill-opacity="0.45"/><rect x="964" y="134" width="130" height="6" rx="3" fill="#94A3B8" fill-opacity="0.45"/><rect x="964" y="148" width="144" height="6" rx="3" fill="#94A3B8" fill-opacity="0.45"/><rect x="964" y="162" width="96" height="6" rx="3" fill="#94A3B8" fill-opacity="0.45"/><rect x="964" y="176" width="120" height="6" rx="3" fill="#94A3B8" fill-opacity="0.45"/>
+<path d="M964 246H1040" stroke="#0F172A" stroke-opacity=".5"/>
+<path class="sig" pathLength="100" stroke-dasharray="100" d="M966 238c6-14 10-14 9-2s8-16 12-10 2 12 8 4 8-8 10-2 6 2 12-4" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="rotate(-14 1082 222)"><g class="stamp">
+<circle cx="1082" cy="222" r="40" fill="#0A0F1E" fill-opacity=".92" stroke="#34D399" stroke-width="3"/>
+<circle cx="1082" cy="222" r="33" fill="none" stroke="#34D399" stroke-width="1.5"/>
+<path d="M1074 205l5 5 10-10" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="m" x="1082" y="230" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1" fill="#34D399">VERIFIED</text>
+<circle cx="1068" cy="241" r="1.8" fill="#34D399"/><circle cx="1082" cy="243" r="1.8" fill="#34D399"/><circle cx="1096" cy="241" r="1.8" fill="#34D399"/>
+</g></g>
+</g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 160" width="1200" height="160" role="img" aria-label="Thanks for stopping by — let’s build something people use.">
+  <title>Thanks for stopping by — let’s build something people use.</title>
+  <style>
+    .w1{animation:slide 18s linear infinite}
+    .w2{animation:slide 12s linear infinite reverse}
+    .w3{animation:slide 9s linear infinite}
+    @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-600px)}}
+    .glow{animation:glow 5s ease-in-out infinite alternate}
+    @keyframes glow{from{opacity:.35}to{opacity:.7}}
+    @media (prefers-reduced-motion: reduce){*{animation:none !important}}
+  </style>
+  <defs>
+    <clipPath id="fc"><rect x="1" y="1" width="1198" height="158" rx="24"/></clipPath>
+    <linearGradient id="fbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F172A"/><stop offset="1" stop-color="#0A0F1E"/></linearGradient>
+    <linearGradient id="wc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset=".5" stop-color="#38BDF8"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
+    <linearGradient id="wo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F97316"/><stop offset=".5" stop-color="#FB923C"/><stop offset="1" stop-color="#F97316"/></linearGradient>
+    <radialGradient id="fg" cx=".5" cy="0" r=".6"><stop offset="0" stop-color="#22D3EE" stop-opacity=".25"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g clip-path="url(#fc)">
+    <rect width="1200" height="160" fill="url(#fbg)"/>
+    <rect class="glow" width="1200" height="160" fill="url(#fg)"/>
+    <path class="w1" d="M0 106 Q150 90 300 106 T600 106 T900 106 T1200 106 T1500 106 T1800 106 T2100 106 T2400 106 V160 H0Z" fill="#1F2A44" opacity=".95"/>
+    <path class="w2" d="M0 122 Q150 109 300 122 T600 122 T900 122 T1200 122 T1500 122 T1800 122 T2100 122 T2400 122 V160 H0Z" fill="url(#wc)" fill-opacity=".4" stroke="#22D3EE" stroke-opacity=".9" stroke-width="2"/>
+    <path class="w3" d="M0 142 Q150 133 300 142 T600 142 T900 142 T1200 142 T1500 142 T1800 142 T2100 142 T2400 142 V160 H0Z" fill="url(#wo)" fill-opacity=".85" stroke="#FB923C" stroke-width="2"/>
+    
+  </g>
+  <rect x="1" y="1" width="1198" height="158" rx="24" fill="none" stroke="#1F2A44" stroke-width="2"/>
+  <text x="600" y="66" text-anchor="middle" font-family="'Segoe UI', Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="600" fill="#E2E8F0">Thanks for stopping by <tspan fill="#94A3B8" font-weight="400">&#8212;</tspan> let&#8217;s build something <tspan fill="#FB923C">people use.</tspan></text>
+</svg>
