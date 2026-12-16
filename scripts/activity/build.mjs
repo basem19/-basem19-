@@ -53,6 +53,7 @@ const days = (v) => `${v} ${v === 1 ? 'day' : 'days'}`;
 const QUERY = `query($login: String!) {
   user(login: $login) {
     contributionsCollection {
+      restrictedContributionsCount
       contributionCalendar {
         totalContributions
         weeks { contributionDays { date contributionCount weekday contributionLevel } }
@@ -61,7 +62,7 @@ const QUERY = `query($login: String!) {
   }
 }`;
 
-/** Contribution calendar for the last 12 months. Throws on any API problem (the token is never printed). */
+/** Contribution calendar for the last 12 months, plus restrictedContributionsCount (private work shown as counts). Throws on any API problem (the token is never printed). */
 export async function fetchCalendar(login, token) {
   const res = await fetch('https://api.github.com/graphql', {
     method: 'POST',
@@ -81,10 +82,13 @@ export async function fetchCalendar(login, token) {
     throw new Error(`GitHub GraphQL returned non-JSON: ${body.slice(0, 300)}`);
   }
   if (json.errors?.length) throw new Error(`GitHub GraphQL errors: ${json.errors.map((e) => e.message).join('; ')}`);
-  const cal = json.data?.user?.contributionsCollection?.contributionCalendar;
+  const coll = json.data?.user?.contributionsCollection;
+  const cal = coll?.contributionCalendar;
   if (!cal) throw new Error(`GitHub GraphQL: no contribution calendar for user "${login}"`);
   if (!Array.isArray(cal.weeks) || cal.weeks.length < MOBILE_WEEKS) throw new Error(`GitHub GraphQL: expected about 53 weeks, got ${cal.weeks?.length}`);
-  return cal;
+  const restricted = coll.restrictedContributionsCount;
+  if (!Number.isInteger(restricted)) throw new Error('GitHub GraphQL: restrictedContributionsCount missing');
+  return { ...cal, restrictedContributionsCount: restricted };
 }
 
 /** Level 0-4 per day: GitHub's own quartile when present (same as the snake), else a quartile of the max. */
@@ -125,6 +129,7 @@ export function computeStats(cal) {
 
   const stats = {
     total: cal.totalContributions,
+    restricted: cal.restrictedContributionsCount ?? 0,
     sumOfDays: sum,
     longestStreak: longest,
     currentStreak: current,
@@ -146,17 +151,17 @@ export function computeStats(cal) {
 // Layout per variant, in card px (baselines for text, tops for boxes).
 const L = {
   desktop: {
-    kicker: { y: 80, size: 14 },
-    head: { y: 152, num: 64, word: 40 },
-    deck: { size: 22 },
-    strip: 192,
+    kicker: { y: 80, size: 18 },
+    head: { y: 160, num: 72, word: 44 },
+    deck: { size: 24 },
+    strip: 200,
     monthGap: 56, // strip bottom -> month label baseline
-    month: 14,
+    month: 18,
     cellsGap: 16, // month baseline -> first cell row
     gap: 4,
-    weekdays: { size: 14, col: 48 },
+    weekdays: { size: 18, col: 56 },
     footGap: 48,
-    foot: 14,
+    foot: 18,
     bottom: 40,
   },
   mobile: {
@@ -323,9 +328,10 @@ export function render({ stats, weeks, theme, variant, updated }) {
   }
 
   const figures = [
-    { value: days(stats.longestStreak), label: 'Longest streak' },
-    { value: fmt(stats.perActiveDay), label: 'Per active day' },
+    // The longest label goes first: the first cell has no inset, so it has the most room on desktop and mobile.
+    { value: fmt(stats.perActiveDay), label: 'Avg per active day' },
     { value: fmt(stats.activeDays), label: 'Active days' },
+    { value: days(stats.longestStreak), label: 'Longest streak' },
     { value: stats.busiestWeekday, label: 'Busiest day' },
   ];
   parts.push(`<g class="rise d4">${statStrip({ x, y: stripY, width: content, stats: figures, theme, variant })}</g>`);
@@ -339,7 +345,8 @@ export function render({ stats, weeks, theme, variant, updated }) {
   const hmDefs = hm.svg.match(/<defs>[\s\S]*?<\/defs>/)[0];
 
   // Footer: note and legend. Desktop shares one row; mobile stacks the legend above the note.
-  const note = `Updated ${updated} · includes private work`;
+  // The calendar counts private work only when the owner shares it; say so only when there is some.
+  const note = stats.restricted > 0 ? `Updated ${updated} · includes private work` : `Updated ${updated}`;
   let y = hm.bottom + c.footGap;
   const lg = legend({ theme, xRight: x + content, y, size: c.foot, cell: Math.min(hm.cell, mobile ? 22 : 16), gap: hm.gap - 1 });
   if (mobile) {
@@ -356,7 +363,7 @@ export function render({ stats, weeks, theme, variant, updated }) {
   const desc =
     `${fmt(stats.total)} contributions in the last 12 months. Longest streak ${days(stats.longestStreak)}, ` +
     `${fmt(stats.activeDays)} active days, about ${fmt(stats.perActiveDay)} contributions per active day, busiest on ${stats.busiestWeekday}s, ` +
-    `best month ${stats.bestMonth}. Includes private work. Updated ${updated}.`;
+    `best month ${stats.bestMonth}.${stats.restricted > 0 ? ' Includes private work.' : ''} Updated ${updated}.`;
 
   return panel({
     theme,
@@ -399,17 +406,19 @@ async function main() {
     console.warn(`note: totalContributions ${stats.total} differs from the sum of days ${stats.sumOfDays}`);
   }
   console.log(`user ${login}, ${stats.firstDate} .. ${stats.lastDate}`);
-  console.log(
-    [
-      `total contributions: ${stats.total}`,
-      `longest streak:      ${days(stats.longestStreak)}`,
-      `current streak:      ${days(stats.currentStreak)}`,
-      `per active day:      ${stats.perActiveDay}`,
-      `active days:         ${stats.activeDays}`,
-      `busiest weekday:     ${stats.busiestWeekday}`,
-      `best month:          ${stats.bestMonth} (${stats.bestMonthCount})`,
-    ].join('\n'),
-  );
+  // Logged in CI too, so a workflow run can be compared with a local run.
+  const rows = [
+    ['total contributions', stats.total],
+    ['sum of days', stats.sumOfDays],
+    ['private (restricted)', stats.restricted],
+    ['longest streak', days(stats.longestStreak)],
+    ['current streak', days(stats.currentStreak)],
+    ['avg per active day', stats.perActiveDay],
+    ['active days', stats.activeDays],
+    ['busiest weekday', stats.busiestWeekday],
+    ['best month', `${stats.bestMonth} (${stats.bestMonthCount})`],
+  ];
+  console.log(rows.map(([k, v]) => `${(k + ':').padEnd(22)} ${v}`).join('\n'));
 
   const outDir = resolve(outArg);
   await mkdir(outDir, { recursive: true });

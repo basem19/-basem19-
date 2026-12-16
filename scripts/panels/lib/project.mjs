@@ -20,6 +20,8 @@ import {
   esc,
   LAYOUT,
   GRID,
+  PALETTE,
+  mix,
 } from '../theme.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -53,59 +55,88 @@ export function wrap(str, width, opts) {
   return lines;
 }
 
-// Per-variant sizes in card px. Text sizes respect LAYOUT minimums (desktop body 22 / label 14,
-// mobile body 26 / label 20).
-const V = {
-  desktop: {
-    label: 14,
-    kickerY: 80,
-    name: { y: 176, size: 92 },
-    headline: { gap: 64, size: 34, lh: 44 },
-    role: { gap: 50, size: 22 },
-    gap: { stats: 48, shot: 56, section: 104, sectionHead: 56 },
-    shot: { bh: 520, pw: 216, ph: 468, pdy: 140, halo: 10, urlSize: 26, capGap: 52 },
-    table: {
-      num: 64,
-      cols: [
-        { x: 112, w: 256 },
-        { x: 400, w: 488 },
-        { x: 912, w: 224 },
-      ],
-      padT: 34,
-      padB: 38,
-      problem: { size: 24, lh: 32 },
-      approach: { size: 22, lh: 33 },
-      outcome: { size: 24, lh: 32 },
-    },
-    node: { title: 20, lhT: 26, sub: 14, lhS: 22, minH: 72, padX: 24, minW: 232, gapY: 16, r: 12 },
-    notes: { gap: 40 },
-    chips: { size: 15, gapX: 12, gapY: 12, gap: 56 },
-    padBottom: 72,
-  },
-  mobile: {
-    label: 20,
+/** Word wrap with the greedy line count but lines as even as possible (no one-word last line). */
+export function balance(str, width, opts) {
+  const n = wrap(str, width, opts).length;
+  if (n < 2) return wrap(str, width, opts);
+  let lo = 1;
+  let hi = width;
+  while (hi - lo > 2) {
+    const mid = (lo + hi) / 2;
+    if (wrap(str, mid, opts).length <= n) hi = mid;
+    else lo = mid;
+  }
+  return wrap(str, hi, opts);
+}
+
+// Per-variant sizes in card px. Every text size derives from the LAYOUT minimums (body, label) so the
+// panel follows theme.mjs when those change; display sizes (name, headline) only grow with them.
+function sizes(v) {
+  const { body: B, label: Lb, content } = LAYOUT[v];
+  const lh = (size, k) => Math.round(size * k);
+  if (v === 'desktop') {
+    const head = Math.max(34, B + 12);
+    const chipSize = Math.max(15, Lb + 1);
+    return {
+      label: Lb,
+      kickerY: 80,
+      name: { y: 176, size: 92 },
+      headline: { gap: 64, size: head, lh: lh(head, 1.3) },
+      role: { gap: 50, size: B, lh: lh(B, 1.5) },
+      gap: { stats: 48, shot: 56, section: 104, sectionHead: 56 },
+      shot: { bh: 552, pw: 216, ph: 468, pdy: 156, halo: 10, urlSize: B + 4, capGap: 52 },
+      table: {
+        // Problem / Approach / Outcome with 32px gaps, filling the content width. Widths chosen so every
+        // outcome fits in two lines and no approach runs past four at the current body size.
+        cols: (() => {
+          const outcome = 304;
+          const problem = 264;
+          const approach = content - problem - outcome - 64;
+          const x0 = LAYOUT[v].pad;
+          return [
+            { x: x0, w: problem },
+            { x: x0 + problem + 32, w: approach },
+            { x: x0 + problem + approach + 64, w: outcome },
+          ];
+        })(),
+        padT: 34,
+        padB: 38,
+        problem: { size: B, lh: lh(B, 1.4) },
+        approach: { size: B, lh: lh(B, 1.5) },
+        outcome: { size: B, lh: lh(B, 1.4) },
+      },
+      node: { title: B, lhT: lh(B, 1.3), sub: Lb, lhS: lh(Lb, 1.6), minH: 72, padX: 24, minW: 232, gapY: 16, r: 12 },
+      notes: { gap: 40, size: Lb },
+      chips: { size: chipSize, gapX: 12, gapY: 12, gap: 56 },
+      padBottom: 72,
+    };
+  }
+  const head = Math.max(36, B + 10);
+  const out = B + 2;
+  return {
+    label: Lb,
     kickerY: 72,
     name: { y: 160, size: 80 },
-    headline: { gap: 64, size: 36, lh: 48 },
-    role: { gap: 56, size: 26, lh: 38 },
+    headline: { gap: 64, size: head, lh: lh(head, 1.33) },
+    role: { gap: 56, size: B, lh: lh(B, 1.46) },
     gap: { stats: 48, shot: 56, section: 104, sectionHead: 56 },
-    shot: { bh: 384, pw: 192, ph: 416, pdy: 200, halo: 10, urlSize: 36, capGap: 64 },
+    shot: { bh: 408, pw: 192, ph: 416, pdy: 216, halo: 10, urlSize: B + 10, capGap: 64 },
     table: {
-      num: 40,
-      content: { x: 104, w: 576 },
+      content: { x: LAYOUT[v].pad + 64, w: content - 64 },
       padT: 40,
       padB: 44,
-      problem: { size: 30, lh: 40 },
-      approach: { size: 26, lh: 38 },
-      outcome: { size: 28, lh: 38 },
+      problem: { size: B + 4, lh: lh(B + 4, 1.33) },
+      approach: { size: B, lh: lh(B, 1.46) },
+      outcome: { size: out, lh: lh(out, 1.36) },
       between: 22,
     },
-    node: { title: 26, lhT: 34, sub: 20, lhS: 28, minH: 88, padX: 24, gapX: 24, gapY: 64, r: 14, single: 512 },
-    notes: { gap: 48 },
-    chips: { size: 20, gapX: 12, gapY: 12, gap: 56 },
+    node: { title: B, lhT: lh(B, 1.3), sub: Lb, lhS: lh(Lb, 1.4), minH: 88, padX: 24, gapX: 24, gapY: 64, r: 14, single: 512 },
+    notes: { gap: 48, size: Lb },
+    chips: { size: Lb, gapX: 12, gapY: 12, gap: 56 },
     padBottom: 64,
-  },
-};
+  };
+}
+const V = { desktop: sizes('desktop'), mobile: sizes('mobile') };
 
 /** "Role — rest": the "Role —" prefix in accent, the rest muted. */
 function roleText({ x, y, lines, size, lh, theme }) {
@@ -171,11 +202,10 @@ function solvedTable({ p, v, theme, x, y, cw }) {
       const top = cy;
       const base = top + c.padT + 18;
       const cells = [
-        { lines: wrap(row[0], c.cols[0].w, { size: c.problem.size, font: 'serif' }), ...c.problem, cls: 'serif', tone: 'text' },
+        { lines: balance(row[0], c.cols[0].w, { size: c.problem.size, font: 'serif' }), ...c.problem, cls: 'serif', tone: 'text' },
         { lines: wrap(row[1], c.cols[1].w, { size: c.approach.size, font: 'sans' }), ...c.approach, cls: 'sans', tone: 'muted' },
-        { lines: wrap(row[2], c.cols[2].w, { size: c.outcome.size, font: 'serif' }), ...c.outcome, cls: 'serif it', tone: 'accent' },
+        { lines: balance(row[2], c.cols[2].w, { size: c.outcome.size, font: 'serif' }), ...c.outcome, cls: 'serif it', tone: 'accent' },
       ];
-      parts.push(`<text x="${x}" y="${base}" class="mono" font-size="${label}" fill="${t.accent}" letter-spacing=".08em">${String(i + 1).padStart(2, '0')}</text>`);
       cells.forEach((cell, j) => {
         parts.push(
           text({ x: c.cols[j].x, y: base, lines: cell.lines, size: cell.size, theme, cls: cell.cls, tone: cell.tone, lineHeight: cell.lh / cell.size }),
@@ -195,14 +225,14 @@ function solvedTable({ p, v, theme, x, y, cw }) {
     p.solved.forEach((row, i) => {
       let base = cy + c.padT + 24;
       parts.push(`<text x="${x}" y="${base}" class="mono" font-size="${label}" fill="${t.accent}" letter-spacing=".08em">${String(i + 1).padStart(2, '0')}</text>`);
-      const prob = wrap(row[0], w, { size: c.problem.size, font: 'serif' });
+      const prob = balance(row[0], w, { size: c.problem.size, font: 'serif' });
       parts.push(text({ x: cx, y: base, lines: prob, size: c.problem.size, theme, cls: 'serif', tone: 'text', lineHeight: c.problem.lh / c.problem.size }));
       base += (prob.length - 1) * c.problem.lh + c.between + c.approach.lh;
       const appr = wrap(row[1], w, { size: c.approach.size, font: 'sans' });
       parts.push(text({ x: cx, y: base, lines: appr, size: c.approach.size, theme, tone: 'muted', lineHeight: c.approach.lh / c.approach.size }));
       base += (appr.length - 1) * c.approach.lh + c.between + c.outcome.lh;
       const ruleW = 28;
-      const outc = wrap(row[2], w - ruleW - 16, { size: c.outcome.size, font: 'serif' });
+      const outc = balance(row[2], w - ruleW - 16, { size: c.outcome.size, font: 'serif' });
       parts.push(`<rect x="${cx}" y="${r2(base - c.outcome.size * 0.32)}" width="${ruleW}" height="1.5" fill="${t.accent}"/>`);
       parts.push(text({ x: cx + ruleW + 16, y: base, lines: outc, size: c.outcome.size, theme, cls: 'serif it', tone: 'accent', lineHeight: c.outcome.lh / c.outcome.size }));
       base += (outc.length - 1) * c.outcome.lh;
@@ -223,13 +253,22 @@ function nodeContent(node, w, n) {
   return { title, sub, block, h: Math.max(n.minH, up8(block + 40)) };
 }
 
+/**
+ * Stroke for diagram wires, arrowheads, node borders and the dashed note pills. Dark uses the theme's
+ * `line`; on cream `line` (slate at 28%) nearly disappears at 1px, so light uses a stronger slate mix
+ * (about 3:1 on cream). theme.mjs has no such token yet.
+ */
+function wire(theme) {
+  return theme === 'light' ? mix(PALETTE.cream, PALETTE.slate, 0.62) : tokens(theme).line;
+}
+
 /** Hairline box with centered text. */
 function nodeBox({ x, y, w, h, content, n, theme, strong = false }) {
   const t = tokens(theme);
   const cx = r2(x + w / 2);
   let lineTop = y + (h - content.block) / 2;
   const out = [
-    `<rect x="${r2(x + 0.5)}" y="${r2(y + 0.5)}" width="${w - 1}" height="${h - 1}" rx="${n.r}" fill="${t.surface}" stroke="${strong ? t.accent : t.lineSoft}"${strong ? ' stroke-opacity="0.7"' : ''}/>`,
+    `<rect x="${r2(x + 0.5)}" y="${r2(y + 0.5)}" width="${w - 1}" height="${h - 1}" rx="${n.r}" fill="${t.surface}" stroke="${strong ? t.accent : theme === 'light' ? wire(theme) : t.lineSoft}"${strong ? ' stroke-opacity="0.7"' : ''}/>`,
   ];
   content.title.forEach((line) => {
     out.push(`<text x="${cx}" y="${r2(lineTop + n.lhT / 2 + n.title * 0.35)}" class="sans" font-size="${n.title}" font-weight="500" fill="${t.text}" text-anchor="middle">${esc(line)}</text>`);
@@ -281,7 +320,7 @@ function architecture({ p, v, theme, x, y, cw }) {
   const t = tokens(theme);
   const n = V[v].node;
   const b = p.built;
-  const lc = t.line;
+  const lc = wire(theme);
   const parts = [];
   let stages;
   let bottom;
@@ -378,7 +417,7 @@ function notePill({ x, y, label, theme, size }) {
   return {
     width: w,
     height: h,
-    svg: `<g><rect x="${r2(x + 0.5)}" y="${r2(y + 0.5)}" width="${w - 1}" height="${h - 1}" rx="${r2((h - 1) / 2)}" fill="none" stroke="${t.line}" stroke-dasharray="3 4"/><text x="${r2(x + w / 2)}" y="${r2(y + h / 2 + size * 0.35)}" class="mono" font-size="${size}" fill="${t.muted}" text-anchor="middle">${esc(label)}</text></g>`,
+    svg: `<g><rect x="${r2(x + 0.5)}" y="${r2(y + 0.5)}" width="${w - 1}" height="${h - 1}" rx="${r2((h - 1) / 2)}" fill="none" stroke="${wire(theme)}" stroke-dasharray="3 4"/><text x="${r2(x + w / 2)}" y="${r2(y + h / 2 + size * 0.35)}" class="mono" font-size="${size}" fill="${t.muted}" text-anchor="middle">${esc(label)}</text></g>`,
   };
 }
 
@@ -386,7 +425,7 @@ function notePill({ x, y, label, theme, size }) {
 function notesRow({ p, v, theme, x, y, cw }) {
   const t = tokens(theme);
   const label = V[v].label;
-  const size = v === 'desktop' ? 14 : 20;
+  const size = V[v].notes.size;
   const h = up8(size * 2.2);
   const parts = [];
   let cx = x;
@@ -469,7 +508,7 @@ export function renderProject(p, { theme, variant }) {
     parts.push(`<text x="${x + cw}" y="${c.kickerY}" class="mono caps rise d1" font-size="${c.label}" fill="${t.muted}" text-anchor="end">SELECTED WORK</text>`);
   }
   parts.push(`<g class="rise d2">${heading({ x, y: c.name.y, text: p.name, size: c.name.size, theme })}</g>`);
-  const hl = v === 'desktop' ? p.headline : p.headlineMobile || wrap(p.headline.join(' '), cw, { size: c.headline.size, font: 'serif' });
+  const hl = v === 'desktop' ? p.headline : p.headlineMobile || balance(p.headline.join(' '), cw, { size: c.headline.size, font: 'serif' });
   for (const line of hl) {
     if (measure(line, { size: c.headline.size, font: 'serif' }) * SPARE > cw) throw new Error(`${p.id}: headline line too wide: ${line}`);
   }
@@ -521,8 +560,9 @@ export function renderProject(p, { theme, variant }) {
   let chipsW = cw;
   if (v === 'desktop') {
     parts.push(`<text x="${x}" y="${r2(stackLabelY)}" class="mono caps fade d7" font-size="${c.label}" fill="${t.muted}">STACK</text>`);
-    chipsX = x + 112;
-    chipsW = cw - 112;
+    const off = up8(measure('STACK', { size: c.label, font: 'mono', letterSpacing: 0.18 }) + 48);
+    chipsX = x + off;
+    chipsW = cw - off;
   } else {
     parts.push(`<text x="${x}" y="${y + c.label}" class="mono caps fade d7" font-size="${c.label}" fill="${t.muted}">STACK</text>`);
     y += c.label + 24;

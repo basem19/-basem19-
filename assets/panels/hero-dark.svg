@@ -22,26 +22,26 @@
 .h-rtl{opacity:0;animation:h-rtl 8s cubic-bezier(.65,0,.35,1) infinite}
 @keyframes h-b0{0%,42%{transform:translateX(0)}50%,92%{transform:translateX(-8px)}100%{transform:translateX(0)}}
 .h-b0{animation:h-b0 8s cubic-bezier(.65,0,.35,1) infinite 0s}
-@keyframes h-b1{0%,42%{transform:translateX(0)}50%,92%{transform:translateX(52px)}100%{transform:translateX(0)}}
+@keyframes h-b1{0%,42%{transform:translateX(0)}50%,92%{transform:translateX(56px)}100%{transform:translateX(0)}}
 .h-b1{animation:h-b1 8s cubic-bezier(.65,0,.35,1) infinite 0.07s}
-@keyframes h-b2{0%,42%{transform:translateX(0)}50%,92%{transform:translateX(112px)}100%{transform:translateX(0)}}
+@keyframes h-b2{0%,42%{transform:translateX(0)}50%,92%{transform:translateX(120px)}100%{transform:translateX(0)}}
 .h-b2{animation:h-b2 8s cubic-bezier(.65,0,.35,1) infinite 0.14s}
-@keyframes h-edge{0%,42%{transform:translateX(0)}50%,92%{transform:translateX(270px)}100%{transform:translateX(0)}}
+@keyframes h-edge{0%,42%{transform:translateX(0)}50%,92%{transform:translateX(286px)}100%{transform:translateX(0)}}
 .h-edge{animation:h-edge 8s cubic-bezier(.65,0,.35,1) infinite}
-@keyframes h-pill{0%,42%{transform:translateX(0)}50%,92%{transform:translateX(52px)}100%{transform:translateX(0)}}
+@keyframes h-pill{0%,42%{transform:translateX(0)}50%,92%{transform:translateX(64px)}100%{transform:translateX(0)}}
 @keyframes h-on{0%,42%{fill:#071A35}50%,92%{fill:#B0B7BE}100%{fill:#071A35}}
 @keyframes h-off{0%,42%{fill:#B0B7BE}50%,92%{fill:#071A35}100%{fill:#B0B7BE}}
 .h-pill{animation:h-pill 8s cubic-bezier(.65,0,.35,1) infinite}
 .h-on{animation:h-on 8s cubic-bezier(.65,0,.35,1) infinite}
 .h-off{animation:h-off 8s cubic-bezier(.65,0,.35,1) infinite}
 @keyframes h-slot{0%,33.27%{opacity:1}33.33%,100%{opacity:0}}
-@keyframes h-t0{0%{transform:translateX(-387.6px);animation-timing-function:steps(38,end)}11.4%{transform:translateX(0);animation-timing-function:linear}27.33%{transform:translateX(0);animation-timing-function:steps(38,end)}31.33%,100%{transform:translateX(-387.6px)}}
+@keyframes h-t0{0%{transform:translateX(-456px);animation-timing-function:steps(38,end)}11.4%{transform:translateX(0);animation-timing-function:linear}27.33%{transform:translateX(0);animation-timing-function:steps(38,end)}31.33%,100%{transform:translateX(-456px)}}
 .h-t0{animation:h-t0 15s infinite 0s}
 .h-s0{animation:h-slot 15s infinite 0s}
-@keyframes h-t1{0%{transform:translateX(-387.6px);animation-timing-function:steps(38,end)}11.4%{transform:translateX(0);animation-timing-function:linear}27.33%{transform:translateX(0);animation-timing-function:steps(38,end)}31.33%,100%{transform:translateX(-387.6px)}}
+@keyframes h-t1{0%{transform:translateX(-456px);animation-timing-function:steps(38,end)}11.4%{transform:translateX(0);animation-timing-function:linear}27.33%{transform:translateX(0);animation-timing-function:steps(38,end)}31.33%,100%{transform:translateX(-456px)}}
 .h-t1{animation:h-t1 15s infinite -10s}
 .h-s1{opacity:0;animation:h-slot 15s infinite -10s}
-@keyframes h-t2{0%{transform:translateX(-479.4px);animation-timing-function:steps(47,end)}14.1%{transform:translateX(0);animation-timing-function:linear}27.33%{transform:translateX(0);animation-timing-function:steps(47,end)}31.33%,100%{transform:translateX(-479.4px)}}
+@keyframes h-t2{0%{transform:translateX(-564px);animation-timing-function:steps(47,end)}14.1%{transform:translateX(0);animation-timing-function:linear}27.33%{transform:translateX(0);animation-timing-function:steps(47,end)}31.33%,100%{transform:translateX(-564px)}}
 .h-t2{animation:h-t2 15s infinite -5s}
 .h-s2{opacity:0;animation:h-slot 15s infinite -5s}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
@@ -59,29 +59,28 @@
 <rect x="0.5" y="24.5" width="1199" height="463" rx="20" fill="none" stroke="#445D7A" stroke-width="1"/>
 <rect x="504" y="24" width="624" height="1" fill="url(#p-edge)"/>
 <g transform="translate(0 24)">
-<g class="rise d1"><rect x="64" y="74.46" width="24" height="1" fill="#E8D6B6"/><text x="100" y="80" class="mono caps" font-size="14" fill="#E8D6B6">HELLO, I’M</text></g>
+<g class="rise d1"><rect x="64" y="73.02" width="31" height="1" fill="#E8D6B6"/><text x="110" y="80" class="mono caps" font-size="18" fill="#E8D6B6">HELLO, I’M</text></g>
 <g class="rise d2"><text x="64" y="176" class="serif " font-size="92" font-weight="400" fill="#FFF9EF" text-anchor="start" letter-spacing="-0.015em">Basem Saeed</text></g>
 <g class="rise d3"><text x="64" y="224" class="sans" font-size="24" font-weight="400" fill="#B0B7BE" text-anchor="start"><tspan x="64">Full-Stack Developer · Front-End focused</tspan></text></g>
 <g class="rise d4"><text x="64" y="288" class="serif it" font-size="30" font-weight="400" fill="#FFF9EF" text-anchor="start"><tspan x="64">I build calm, fast interfaces —</tspan><tspan x="64" dy="40">and the systems that keep them honest.</tspan></text></g>
-<g transform="translate(816 64)"><g class="fade d5">
-<rect x="0.5" y="0.5" width="319" height="263" rx="16" fill="#0F2848" stroke="#2D4460"/>
-<text x="24" y="40.32" class="mono caps" font-size="13" fill="#B0B7BE">DIRECTION</text>
-<rect x="192.5" y="22.5" width="103" height="27" rx="13.5" fill="#071A35" stroke="#2D4460"/>
-<g transform="translate(195 25)"><rect class="h-pill" width="46" height="22" rx="11" fill="#E8D6B6"/></g>
-<text x="218" y="40.32" class="mono h-on" font-size="12" font-weight="600" fill="#071A35" text-anchor="middle" letter-spacing=".08em">LTR</text>
-<text x="270" y="40.32" class="mono h-off" font-size="12" font-weight="600" fill="#B0B7BE" text-anchor="middle" letter-spacing=".08em">RTL</text>
-<line x1="0" y1="72.5" x2="320" y2="72.5" stroke="#2D4460"/>
+<g transform="translate(800 64)"><g class="fade d5">
+<rect x="0.5" y="0.5" width="335" height="263" rx="16" fill="#0F2848" stroke="#2D4460"/>
+<text x="24" y="41.76" class="mono caps" font-size="17" fill="#B0B7BE">DIRECTION</text>
+<rect x="184.5" y="20.5" width="127" height="31" rx="15.5" fill="#071A35" stroke="#2D4460"/>
+<g transform="translate(187 23)"><rect class="h-pill" width="58" height="26" rx="13" fill="#E8D6B6"/></g>
+<text x="216" y="41.76" class="mono h-on" font-size="16" font-weight="600" fill="#071A35" text-anchor="middle" letter-spacing=".08em">LTR</text>
+<text x="280" y="41.76" class="mono h-off" font-size="16" font-weight="600" fill="#B0B7BE" text-anchor="middle" letter-spacing=".08em">RTL</text>
+<line x1="0" y1="72.5" x2="336" y2="72.5" stroke="#2D4460"/>
 <g class="h-ltr"><text x="24" y="138" class="serif" font-size="56" fill="#FFF9EF" letter-spacing="-0.01em">Hello<tspan dx="4" class="sans blinkf" font-weight="300" fill="#E8D6B6">|</tspan></text></g>
-<g class="h-rtl"><text x="296" y="138" class="serif" font-size="54" fill="#FFF9EF" text-anchor="end"><tspan class="sans blinkf" font-weight="300" font-size="56" fill="#E8D6B6">|</tspan><tspan dx="4">أهلاً</tspan></text></g>
+<g class="h-rtl"><text x="312" y="138" class="serif" font-size="54" fill="#FFF9EF" text-anchor="end"><tspan class="sans blinkf" font-weight="300" font-size="56" fill="#E8D6B6">|</tspan><tspan dx="4">أهلاً</tspan></text></g>
 <rect class="h-edge" x="24" y="166" width="2" height="76" rx="1" fill="#E8D6B6"/>
-<rect class="h-b0" x="40" y="177" width="248" height="6" rx="3" fill="#E8D6B6" fill-opacity="0.55"/>
-<rect class="h-b1" x="40" y="201" width="188" height="6" rx="3" fill="#3E5673" fill-opacity="1"/>
-<rect class="h-b2" x="40" y="225" width="128" height="6" rx="3" fill="#3E5673" fill-opacity="1"/>
+<rect class="h-b0" x="40" y="177" width="264" height="6" rx="3" fill="#E8D6B6" fill-opacity="0.55"/>
+<rect class="h-b1" x="40" y="201" width="200" height="6" rx="3" fill="#3E5673" fill-opacity="1"/>
+<rect class="h-b2" x="40" y="225" width="136" height="6" rx="3" fill="#3E5673" fill-opacity="1"/>
 </g></g>
 <line x1="0" y1="384.5" x2="1200" y2="384.5" stroke="#2D4460" stroke-width="1"/>
-<g class="rise d6"><text x="64" y="430" class="mono" font-size="17" fill="#E8D6B6">›</text>
-<defs><clipPath id="h-c0"><rect class="h-t0" x="0" y="-17" width="387.6" height="25.5"/></clipPath><clipPath id="h-c1"><rect class="h-t1" x="0" y="-17" width="387.6" height="25.5"/></clipPath><clipPath id="h-c2"><rect class="h-t2" x="0" y="-17" width="479.4" height="25.5"/></clipPath></defs>
-<g transform="translate(88 430)"><g class="h-s0"><text x="0" y="0" class="mono" font-size="17" fill="#FFF9EF" textLength="387.6" lengthAdjust="spacing" clip-path="url(#h-c0)">I design interfaces that feel obvious.</text><g class="h-t0"><rect class="blink" x="389.6" y="-14.62" width="2" height="18.7" fill="#E8D6B6"/></g></g><g class="h-s1"><text x="0" y="0" class="mono" font-size="17" fill="#FFF9EF" textLength="387.6" lengthAdjust="spacing" clip-path="url(#h-c1)">I build systems that survive bad days.</text><g class="h-t1"><rect class="blink" x="389.6" y="-14.62" width="2" height="18.7" fill="#E8D6B6"/></g></g><g class="h-s2"><text x="0" y="0" class="mono" font-size="17" fill="#FFF9EF" textLength="479.4" lengthAdjust="spacing" clip-path="url(#h-c2)">I ship to production without holding my breath.</text><g class="h-t2"><rect class="blink" x="481.4" y="-14.62" width="2" height="18.7" fill="#E8D6B6"/></g></g></g></g>
-<text x="1136" y="430" class="mono caps rise d6" font-size="13" fill="#B0B7BE" text-anchor="end">NEXT.JS · REACT · TYPESCRIPT · NODE.JS</text>
+<g class="rise d6"><text x="64" y="432" class="mono" font-size="20" fill="#E8D6B6">›</text>
+<defs><clipPath id="h-c0"><rect class="h-t0" x="0" y="-20" width="456" height="30"/></clipPath><clipPath id="h-c1"><rect class="h-t1" x="0" y="-20" width="456" height="30"/></clipPath><clipPath id="h-c2"><rect class="h-t2" x="0" y="-20" width="564" height="30"/></clipPath></defs>
+<g transform="translate(92 432)"><g class="h-s0"><text x="0" y="0" class="mono" font-size="20" fill="#FFF9EF" textLength="456" lengthAdjust="spacing" clip-path="url(#h-c0)">I design interfaces that feel obvious.</text><g class="h-t0"><rect class="blink" x="458" y="-17.2" width="2" height="22" fill="#E8D6B6"/></g></g><g class="h-s1"><text x="0" y="0" class="mono" font-size="20" fill="#FFF9EF" textLength="456" lengthAdjust="spacing" clip-path="url(#h-c1)">I build systems that survive bad days.</text><g class="h-t1"><rect class="blink" x="458" y="-17.2" width="2" height="22" fill="#E8D6B6"/></g></g><g class="h-s2"><text x="0" y="0" class="mono" font-size="20" fill="#FFF9EF" textLength="564" lengthAdjust="spacing" clip-path="url(#h-c2)">I ship to production without holding my breath.</text><g class="h-t2"><rect class="blink" x="566" y="-17.2" width="2" height="22" fill="#E8D6B6"/></g></g></g></g>
 </g>
 </svg>

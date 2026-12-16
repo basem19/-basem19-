@@ -46,9 +46,13 @@ export const RADIUS = 20;
 /** Transparent margin above and below every card in px (keeps gaps between stacked panels identical). */
 export const MARGIN = 24;
 
-/** Per-variant layout in px: viewBox width, card padding, content width, minimum body / label sizes. */
+/**
+ * Per-variant layout in px: viewBox width, card padding, content width, minimum body / label sizes.
+ * Desktop panels can render at ~0.53 scale (630px README column at a 1024px window), so desktop text
+ * never goes below body 24 / label 18 (about 13px / 9.5px on screen).
+ */
 export const LAYOUT = Object.freeze({
-  desktop: Object.freeze({ width: 1200, pad: 64, content: 1072, body: 22, label: 14 }),
+  desktop: Object.freeze({ width: 1200, pad: 64, content: 1072, body: 24, label: 18 }),
   mobile: Object.freeze({ width: 720, pad: 40, content: 640, body: 26, label: 20 }),
 });
 
@@ -260,8 +264,8 @@ ${body}
 `;
 }
 
-/** Small mono caps label with a short accent rule before it. y = baseline px; size = font px (default 14, use 20 on mobile). */
-export function kicker({ x, y, text, theme, size = 14, tone = 'accent', cls = '' }) {
+/** Small mono caps label with a short accent rule before it. y = baseline px; size = font px (default 18 = LAYOUT.desktop.label, use 20 on mobile). */
+export function kicker({ x, y, text, theme, size = 18, tone = 'accent', cls = '' }) {
   const t = tokens(theme);
   const rule = Math.round(size * 1.7);
   const gap = Math.round(size * 0.85);
@@ -293,13 +297,13 @@ export function hairline({ x1, y1, x2, y2, theme, tone = 'lineSoft', opacity = 1
 }
 
 /**
- * Pill label. y = top px; size = font px (default 15, use 20+ on mobile); icon = 'dot' or markup drawn in a
+ * Pill label. y = top px; size = font px (default 18; never below LAYOUT[variant].label); icon = 'dot' or markup drawn in a
  * size x size box (use currentColor for the accent). The label starts a fixed gap (0.5 x size) after the icon,
  * so the icon-to-label gap is identical on every chip; the icon+label group is centred on a typical label
  * width, and spare room for wider fonts comes out of the right margin. Without an icon the label is centered.
  * Returns { svg, width, height } in px; width is snapped up to the 8px grid.
  */
-export function chip({ x, y, label, theme, icon, size = 15, mono = false }) {
+export function chip({ x, y, label, theme, icon, size = 18, mono = false }) {
   const t = tokens(theme);
   const h = Math.ceil((size * 2.2) / GRID) * GRID;
   const padX = Math.round(h * 0.5);
@@ -327,27 +331,55 @@ export function chip({ x, y, label, theme, icon, size = 15, mono = false }) {
   return { svg, width, height: h };
 }
 
+// Stat strip metrics in px. ls = label letter-spacing (em). Mobile with exactly 3 stats uses `trio`:
+// three columns, labels wrap to at most two lines, taller rows.
 const STAT = {
-  desktop: { h: 136, value: 44, label: 13, vy: 70, ly: 102, cols: Infinity, inset: 32 },
-  mobile: { h: 160, value: 56, label: 20, vy: 82, ly: 122, cols: 2, inset: 32 },
+  desktop: { h: 152, value: 48, label: 17, ls: 0.14, vy: 76, ly: 114, inset: 32 },
+  mobile: { h: 160, value: 56, label: 20, ls: 0.14, vy: 82, ly: 122, inset: 32 },
+  trio: { h: 192, value: 56, label: 20, ls: 0.14, vy: 82, ly: 124, lh: 28, inset: 24 },
 };
+
+/** Grid used by statStrip for a stat count: { s: metrics, cols, rows }. Depends on count only, so heights are predictable. */
+function statGrid(count, variant) {
+  if (variant === 'mobile') {
+    if (count === 3) return { s: STAT.trio, cols: 3, rows: 1 };
+    const cols = Math.min(2, count);
+    return { s: STAT.mobile, cols, rows: Math.ceil(count / cols) };
+  }
+  return { s: STAT.desktop, cols: count, rows: 1 };
+}
 
 /** Height in px that statStrip() occupies for `count` stats on a variant. */
 export function statStripHeight({ count, variant = 'desktop' }) {
-  const s = STAT[variant];
-  return s.h * Math.ceil(count / Math.min(s.cols, count));
+  const g = statGrid(count, variant);
+  return g.s.h * g.rows;
+}
+
+/** Split an upper-cased label into lines that fit `max` px (at most `limit` lines, word boundaries only). */
+function wrapLabel(label, max, size, ls, limit) {
+  const words = label.split(' ');
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    const next = cur ? `${cur} ${w}` : w;
+    if (cur && lines.length < limit - 1 && measure(next, { size, font: 'mono', letterSpacing: ls }) > max) {
+      lines.push(cur);
+      cur = w;
+    } else cur = next;
+  }
+  lines.push(cur);
+  return lines;
 }
 
 /**
  * Row of figures between hairlines: serif value over a mono caps label. y = top px, width px.
- * Desktop: one row of cells (keep values <= 6 chars). Mobile: two columns, rows of 160px.
- * Height: statStripHeight({ count, variant }).
+ * Desktop: one row, one cell per stat (with 4 stats keep labels <= 15 chars). Mobile: two columns
+ * (rows of 160px); exactly 3 stats sit in three columns (keep values <= 4 chars) with labels wrapping
+ * to two lines. Height: statStripHeight({ count, variant }).
  */
 export function statStrip({ x, y, width, stats, theme, variant = 'desktop' }) {
   const t = tokens(theme);
-  const s = STAT[variant];
-  const cols = Math.min(s.cols, stats.length);
-  const rows = Math.ceil(stats.length / cols);
+  const { s, cols, rows } = statGrid(stats.length, variant);
   const cw = width / cols;
   const parts = [hairline({ x1: x, y1: y + 0.5, x2: x + width, y2: y + 0.5, theme })];
   stats.forEach((st, i) => {
@@ -355,10 +387,15 @@ export function statStrip({ x, y, width, stats, theme, variant = 'desktop' }) {
     const c = i % cols;
     const cx = x + c * cw;
     const cy = y + r * s.h;
-    const tx = n(cx + (c === 0 ? 0 : s.inset));
-    if (c > 0) parts.push(hairline({ x1: n(cx) + 0.5, y1: cy + 28, x2: n(cx) + 0.5, y2: cy + s.h - 28, theme }));
+    const inset = c === 0 ? 0 : s.inset;
+    const tx = n(cx + inset);
+    const lineX = Math.round(cx) + 0.5;
+    if (c > 0) parts.push(hairline({ x1: lineX, y1: cy + 28, x2: lineX, y2: cy + s.h - 28, theme }));
     parts.push(`<text x="${tx}" y="${cy + s.vy}" class="serif" font-size="${s.value}" fill="${t.text}" letter-spacing="-0.01em">${esc(st.value)}</text>`);
-    parts.push(`<text x="${tx}" y="${cy + s.ly}" class="mono caps" font-size="${s.label}" fill="${t.muted}">${esc(String(st.label).toUpperCase())}</text>`);
+    const label = String(st.label).toUpperCase();
+    const lines = s.lh ? wrapLabel(label, (cw - inset - 8) * 0.92, s.label, s.ls, 2) : [label];
+    const spans = lines.map((l, k) => `<tspan x="${tx}"${k ? ` dy="${s.lh}"` : ''}>${esc(l)}</tspan>`).join('');
+    parts.push(`<text x="${tx}" y="${cy + s.ly}" class="mono" font-size="${s.label}" fill="${t.muted}" letter-spacing="${s.ls}em">${spans}</text>`);
     if (r > 0 && c === 0) parts.push(hairline({ x1: x, y1: cy + 0.5, x2: x + width, y2: cy + 0.5, theme }));
   });
   const bottom = y + rows * s.h;
@@ -367,7 +404,7 @@ export function statStrip({ x, y, width, stats, theme, variant = 'desktop' }) {
 }
 
 const FRAME = {
-  desktop: { bar: 40, dot: 4.5, url: 12, pill: 24, r: 14 },
+  desktop: { bar: 48, dot: 5, url: 17, pill: 32, r: 14 },
   mobile: { bar: 56, dot: 6.5, url: 18, pill: 34, r: 18 },
 };
 

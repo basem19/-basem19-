@@ -10,7 +10,6 @@ const TYPING = [
   'I build systems that survive bad days.',
   'I ship to production without holding my breath.',
 ];
-const STACK = 'Next.js · React · TypeScript · Node.js';
 const DESC =
   'Basem Saeed, Full-Stack Developer, Front-End focused. I build calm, fast interfaces, and the systems that keep them honest.';
 
@@ -19,14 +18,13 @@ const L = {
   desktop: {
     height: 464,
     pad: 64,
-    kicker: { y: 80, size: 14 },
+    kicker: { y: 80, size: 18 },
     name: { y: 176, size: 92 },
     role: { y: 224, size: 24 },
     statement: { y: 288, size: 30, lh: 40 },
-    motif: { x: 816, y: 64, w: 320, h: 264 },
+    motif: { x: 800, y: 64, w: 336, h: 264 },
     divider: 384,
-    typing: { y: 430, size: 17, k: 10.2, prompt: 24, cursorW: 2 },
-    stack: { size: 13 },
+    typing: { y: 432, size: 20, k: 12, prompt: 28, cursorW: 2 },
   },
   mobile: {
     height: 816,
@@ -38,13 +36,12 @@ const L = {
     motif: { x: 40, y: 376, w: 640, h: 296 },
     divider: 720,
     typing: { y: 776, size: 22, k: 12.4, prompt: 26, cursorW: 3 },
-    stack: null,
   },
 };
 
 // Inside the direction card, relative to its top-left.
 const M = {
-  desktop: { p: 24, label: 13, cellW: 52, cellH: 28, togY: 22, togLabel: 12, divY: 72, word: 56, ar: 54, wordY: 138, bars: [180, 204, 228], barH: 6, edge: [166, 242], lens: [248, 188, 128], indent: 16 },
+  desktop: { p: 24, label: 17, cellW: 64, cellH: 32, togY: 20, togLabel: 16, divY: 72, word: 56, ar: 54, wordY: 138, bars: [180, 204, 228], barH: 6, edge: [166, 242], lens: [264, 200, 136], indent: 16 },
   mobile: { p: 32, label: 20, cellW: 76, cellH: 40, togY: 24, togLabel: 20, divY: 88, word: 72, ar: 68, wordY: 176, bars: [212, 238, 264], barH: 8, edge: [196, 280], lens: [544, 408, 272], indent: 24 },
 };
 
@@ -167,11 +164,6 @@ export default function render({ theme, variant }) {
     hairline({ x1: 0, y1: c.divider + 0.5, x2: W, y2: c.divider + 0.5, theme }),
     type.svg,
   ];
-  if (c.stack) {
-    parts.push(
-      `<text x="${W - c.pad}" y="${c.typing.y}" class="mono caps rise d6" font-size="${c.stack.size}" fill="${t.muted}" text-anchor="end">${esc(STACK.toUpperCase())}</text>`,
-    );
-  }
 
   return {
     name: 'hero',

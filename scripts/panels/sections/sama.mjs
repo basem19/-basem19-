@@ -18,7 +18,7 @@ const SAMA = {
   solved: [
     [
       'The till stopped when the internet dropped.',
-      'Offline-first POS: every sale queues in IndexedDB behind a service worker and syncs itself when the line is back.',
+      'Offline-first POS: every sale queues in IndexedDB behind a service worker and syncs itself when the connection returns.',
       'The shop never stops selling.',
     ],
     [
