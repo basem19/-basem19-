@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 512" width="1200" height="512" role="img" aria-label="Basem Saeed, Full-Stack Developer, Front-End focused. I build calm, fast interfaces, and the systems that keep them honest.">
+<title>Basem Saeed</title>
+<desc>Basem Saeed, Full-Stack Developer, Front-End focused. I build calm, fast interfaces, and the systems that keep them honest.</desc>
+<style>
+.serif{font-family:'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif}
+.sans{font-family:'Segoe UI', Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif}
+.mono{font-family:'Cascadia Code', 'JetBrains Mono', 'SF Mono', Consolas, monospace}
+.caps{letter-spacing:.18em}
+.it{font-style:italic}
+.rise{animation:p-rise 1.1s cubic-bezier(.16,1,.3,1) both}
+.fade{animation:p-fade 1.4s cubic-bezier(.16,1,.3,1) both}
+.blink{animation:p-blink 1.1s linear infinite}
+.blinkf{animation:p-blinkf 1.1s linear infinite}
+.d1{animation-delay:0.12s}.d2{animation-delay:0.24s}.d3{animation-delay:0.36s}.d4{animation-delay:0.48s}.d5{animation-delay:0.6s}.d6{animation-delay:0.72s}.d7{animation-delay:0.84s}.d8{animation-delay:0.96s}
+@keyframes p-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes p-fade{from{opacity:0}to{opacity:1}}
+@keyframes p-blink{0%,50%{opacity:1}52%,100%{opacity:0}}
+@keyframes p-blinkf{0%,50%{fill-opacity:1}52%,100%{fill-opacity:0}}
+@keyframes h-ltr{0%,42%{opacity:1;transform:translateX(0)}50%,92%{opacity:0;transform:translateX(-10px)}100%{opacity:1;transform:translateX(0)}}
+@keyframes h-rtl{0%,42%{opacity:0;transform:translateX(10px)}50%,92%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(10px)}}
+.h-ltr{animation:h-ltr 8s cubic-bezier(.65,0,.35,1) infinite}
+.h-rtl{opacity:0;animation:h-rtl 8s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes h-b0{0%,42%{transform:translateX(0)}50%,92%{transform:translateX(-8px)}100%{transform:translateX(0)}}
+.h-b0{animation:h-b0 8s cubic-bezier(.65,0,.35,1) infinite 0s}
+@keyframes h-b1{0%,42%{transform:translateX(0)}50%,92%{transform:translateX(52px)}100%{transform:translateX(0)}}
+.h-b1{animation:h-b1 8s cubic-bezier(.65,0,.35,1) infinite 0.07s}
+@keyframes h-b2{0%,42%{transform:translateX(0)}50%,92%{transform:translateX(112px)}100%{transform:translateX(0)}}
+.h-b2{animation:h-b2 8s cubic-bezier(.65,0,.35,1) infinite 0.14s}
+@keyframes h-edge{0%,42%{transform:translateX(0)}50%,92%{transform:translateX(270px)}100%{transform:translateX(0)}}
+.h-edge{animation:h-edge 8s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes h-pill{0%,42%{transform:translateX(0)}50%,92%{transform:translateX(52px)}100%{transform:translateX(0)}}
+@keyframes h-on{0%,42%{fill:#071A35}50%,92%{fill:#B0B7BE}100%{fill:#071A35}}
+@keyframes h-off{0%,42%{fill:#B0B7BE}50%,92%{fill:#071A35}100%{fill:#B0B7BE}}
+.h-pill{animation:h-pill 8s cubic-bezier(.65,0,.35,1) infinite}
+.h-on{animation:h-on 8s cubic-bezier(.65,0,.35,1) infinite}
+.h-off{animation:h-off 8s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes h-slot{0%,33.27%{opacity:1}33.33%,100%{opacity:0}}
+@keyframes h-t0{0%{transform:translateX(-387.6px);animation-timing-function:steps(38,end)}11.4%{transform:translateX(0);animation-timing-function:linear}27.33%{transform:translateX(0);animation-timing-function:steps(38,end)}31.33%,100%{transform:translateX(-387.6px)}}
+.h-t0{animation:h-t0 15s infinite 0s}
+.h-s0{animation:h-slot 15s infinite 0s}
+@keyframes h-t1{0%{transform:translateX(-387.6px);animation-timing-function:steps(38,end)}11.4%{transform:translateX(0);animation-timing-function:linear}27.33%{transform:translateX(0);animation-timing-function:steps(38,end)}31.33%,100%{transform:translateX(-387.6px)}}
+.h-t1{animation:h-t1 15s infinite -10s}
+.h-s1{opacity:0;animation:h-slot 15s infinite -10s}
+@keyframes h-t2{0%{transform:translateX(-479.4px);animation-timing-function:steps(47,end)}14.1%{transform:translateX(0);animation-timing-function:linear}27.33%{transform:translateX(0);animation-timing-function:steps(47,end)}31.33%,100%{transform:translateX(-479.4px)}}
+.h-t2{animation:h-t2 15s infinite -5s}
+.h-s2{opacity:0;animation:h-slot 15s infinite -5s}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<defs>
+<clipPath id="p-card"><rect x="0" y="24" width="1200" height="464" rx="20"/></clipPath>
+<pattern id="p-dots" width="24" height="24" patternUnits="userSpaceOnUse" x="12" y="36"><circle cx="0" cy="0" r="1" fill="#445D7A"/></pattern>
+<radialGradient id="p-fade" cx="0.88" cy="0" r="0.62"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<mask id="p-mask"><rect x="0" y="24" width="1200" height="464" fill="url(#p-fade)"/></mask>
+<radialGradient id="p-glow" cx="0.82" cy="0" r="0.5"><stop offset="0" stop-color="#E8D6B6" stop-opacity="0.07"/><stop offset="1" stop-color="#E8D6B6" stop-opacity="0"/></radialGradient>
+<linearGradient id="p-edge" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#E8D6B6" stop-opacity="0"/><stop offset="0.55" stop-color="#E8D6B6" stop-opacity="0.85"/><stop offset="1" stop-color="#E8D6B6" stop-opacity="0"/></linearGradient>
+</defs>
+<rect x="0.5" y="24.5" width="1199" height="463" rx="20" fill="#071A35"/>
+<g clip-path="url(#p-card)"><rect x="0" y="24" width="1200" height="464" fill="url(#p-glow)"/><rect x="0" y="24" width="1200" height="464" fill="url(#p-dots)" mask="url(#p-mask)" opacity="0.5"/></g>
+<rect x="0.5" y="24.5" width="1199" height="463" rx="20" fill="none" stroke="#445D7A" stroke-width="1"/>
+<rect x="504" y="24" width="624" height="1" fill="url(#p-edge)"/>
+<g transform="translate(0 24)">
+<g class="rise d1"><rect x="64" y="74.46" width="24" height="1" fill="#E8D6B6"/><text x="100" y="80" class="mono caps" font-size="14" fill="#E8D6B6">HELLO, I’M</text></g>
+<g class="rise d2"><text x="64" y="176" class="serif " font-size="92" font-weight="400" fill="#FFF9EF" text-anchor="start" letter-spacing="-0.015em">Basem Saeed</text></g>
+<g class="rise d3"><text x="64" y="224" class="sans" font-size="24" font-weight="400" fill="#B0B7BE" text-anchor="start"><tspan x="64">Full-Stack Developer · Front-End focused</tspan></text></g>
+<g class="rise d4"><text x="64" y="288" class="serif it" font-size="30" font-weight="400" fill="#FFF9EF" text-anchor="start"><tspan x="64">I build calm, fast interfaces —</tspan><tspan x="64" dy="40">and the systems that keep them honest.</tspan></text></g>
+<g transform="translate(816 64)"><g class="fade d5">
+<rect x="0.5" y="0.5" width="319" height="263" rx="16" fill="#0F2848" stroke="#2D4460"/>
+<text x="24" y="40.32" class="mono caps" font-size="13" fill="#B0B7BE">DIRECTION</text>
+<rect x="192.5" y="22.5" width="103" height="27" rx="13.5" fill="#071A35" stroke="#2D4460"/>
+<g transform="translate(195 25)"><rect class="h-pill" width="46" height="22" rx="11" fill="#E8D6B6"/></g>
+<text x="218" y="40.32" class="mono h-on" font-size="12" font-weight="600" fill="#071A35" text-anchor="middle" letter-spacing=".08em">LTR</text>
+<text x="270" y="40.32" class="mono h-off" font-size="12" font-weight="600" fill="#B0B7BE" text-anchor="middle" letter-spacing=".08em">RTL</text>
+<line x1="0" y1="72.5" x2="320" y2="72.5" stroke="#2D4460"/>
+<g class="h-ltr"><text x="24" y="138" class="serif" font-size="56" fill="#FFF9EF" letter-spacing="-0.01em">Hello<tspan dx="4" class="sans blinkf" font-weight="300" fill="#E8D6B6">|</tspan></text></g>
+<g class="h-rtl"><text x="296" y="138" class="serif" font-size="54" fill="#FFF9EF" text-anchor="end"><tspan class="sans blinkf" font-weight="300" font-size="56" fill="#E8D6B6">|</tspan><tspan dx="4">أهلاً</tspan></text></g>
+<rect class="h-edge" x="24" y="166" width="2" height="76" rx="1" fill="#E8D6B6"/>
+<rect class="h-b0" x="40" y="177" width="248" height="6" rx="3" fill="#E8D6B6" fill-opacity="0.55"/>
+<rect class="h-b1" x="40" y="201" width="188" height="6" rx="3" fill="#3E5673" fill-opacity="1"/>
+<rect class="h-b2" x="40" y="225" width="128" height="6" rx="3" fill="#3E5673" fill-opacity="1"/>
+</g></g>
+<line x1="0" y1="384.5" x2="1200" y2="384.5" stroke="#2D4460" stroke-width="1"/>
+<g class="rise d6"><text x="64" y="430" class="mono" font-size="17" fill="#E8D6B6">›</text>
+<defs><clipPath id="h-c0"><rect class="h-t0" x="0" y="-17" width="387.6" height="25.5"/></clipPath><clipPath id="h-c1"><rect class="h-t1" x="0" y="-17" width="387.6" height="25.5"/></clipPath><clipPath id="h-c2"><rect class="h-t2" x="0" y="-17" width="479.4" height="25.5"/></clipPath></defs>
+<g transform="translate(88 430)"><g class="h-s0"><text x="0" y="0" class="mono" font-size="17" fill="#FFF9EF" textLength="387.6" lengthAdjust="spacing" clip-path="url(#h-c0)">I design interfaces that feel obvious.</text><g class="h-t0"><rect class="blink" x="389.6" y="-14.62" width="2" height="18.7" fill="#E8D6B6"/></g></g><g class="h-s1"><text x="0" y="0" class="mono" font-size="17" fill="#FFF9EF" textLength="387.6" lengthAdjust="spacing" clip-path="url(#h-c1)">I build systems that survive bad days.</text><g class="h-t1"><rect class="blink" x="389.6" y="-14.62" width="2" height="18.7" fill="#E8D6B6"/></g></g><g class="h-s2"><text x="0" y="0" class="mono" font-size="17" fill="#FFF9EF" textLength="479.4" lengthAdjust="spacing" clip-path="url(#h-c2)">I ship to production without holding my breath.</text><g class="h-t2"><rect class="blink" x="481.4" y="-14.62" width="2" height="18.7" fill="#E8D6B6"/></g></g></g></g>
+<text x="1136" y="430" class="mono caps rise d6" font-size="13" fill="#B0B7BE" text-anchor="end">NEXT.JS · REACT · TYPESCRIPT · NODE.JS</text>
+</g>
+</svg>
